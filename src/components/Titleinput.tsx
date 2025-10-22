@@ -1,6 +1,7 @@
-import { Note } from '@/modules/notes/note';
+
 import { useState } from 'react';
 import TextAreaAutoSize from 'react-textarea-autosize';
+import { Note } from '../modules/notes/note.entity';
 // こどもコンポーネント（ノート内容表示のUIに近い部分）
 interface TitleInputProps {
   initialData: Note;

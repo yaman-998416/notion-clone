@@ -1,4 +1,4 @@
-import * as locales from "@blocknote/core/locales";
+import { locales } from '@blocknote/core';
 import { useCreateBlockNote } from '@blocknote/react';
 import '@blocknote/mantine/style.css';
 import { BlockNoteView } from '@blocknote/mantine';
@@ -12,8 +12,10 @@ interface EditorProps {
 
 function Editor({ onChange, initialContent }: EditorProps) {
   const editor=useCreateBlockNote({
-    dictionary:locales.ja,
-    initialContent :initialContent !=null ? JSON.parse(initialContent) : undefined,
+    dictionary: locales.ja, // ✅ locales は core から直接取る
+    initialContent:
+      initialContent != null ? JSON.parse(initialContent) : undefined,
+  
     // イニシャルデータがある場合、supabaseから撮ってきて表示してあげる
   });
 
